@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinic chatbot demo</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#eef3f1;color:#17312a;display:grid;place-items:center;min-height:100dvh}
+main{width:min(430px,100%);height:min(700px,100dvh);background:#fff;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #17312a22}
+header{background:#14564a;color:#fff;padding:16px 18px}h1{font-size:18px;margin:0}header p{margin:0;font-size:13px;opacity:.85}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{padding:9px 13px;border-radius:12px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.assistant{background:#eef3f1;align-self:flex-start}.user{background:#14564a;color:#fff;align-self:flex-end}
+#quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid #14564a;background:#fff;color:#14564a;padding:7px 12px}
+form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #dbe5e1}input{font:inherit;flex:1;min-width:0;padding:9px 12px;border:1px solid #9db3ac;border-radius:9px}
+form button{background:#14564a;color:#fff}#lead{flex-wrap:wrap;background:#f7faf9}#lead input{flex:1 1 150px}[hidden]{display:none!important}</style></head><body><main>
+<header><h1>Demo Dental Clinic</h1><p>Portfolio demo, not a real clinic</p></header>
+<div id="log" role="log" aria-live="polite"></div>
+<div id="quick"><button>Opening hours?</button><button>Check-up price?</button><button id="book">Request a call back</button></div>
+<form id="lead" hidden><input name="name" aria-label="Your name" placeholder="Your name" required maxlength="80"><input name="phone" aria-label="Phone number" type="tel" placeholder="Phone number" required maxlength="20"><button>Send</button></form>
+<form id="chat"><input name="text" aria-label="Your question" placeholder="Ask a question" autocomplete="off" required maxlength="500"><button>Ask</button></form></main><script>
+const $=s=>document.querySelector(s),log=$('#log'),lead=$('#lead'),chat=$('#chat');let msgs=[],busy=false;
+function add(role,text){const d=document.createElement('div');d.className='m '+role;d.textContent=text;log.append(d);log.scrollTop=log.scrollHeight;return d}
+async function post(url,data){const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw new Error(j.error);return j}
+async function ask(t){if(busy)return;busy=true;add('user',t);msgs.push({role:'user',content:t});const w=add('assistant','…');
+try{const r=await post('/api/chat',{messages:msgs});w.textContent=r.answer;msgs.push({role:'assistant',content:r.answer});if(r.askLead)lead.hidden=false}
+catch(e){msgs.pop();w.textContent=e.message||'Something went wrong. Please try again.'}busy=false;log.scrollTop=log.scrollHeight}
+chat.onsubmit=e=>{e.preventDefault();const t=chat.text.value.trim();if(t&&!busy){chat.reset();ask(t)}};
+$('#quick').onclick=e=>{if(e.target.id==='book'){lead.hidden=false;lead.elements.name.focus()}else if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+lead.onsubmit=async e=>{e.preventDefault();try{await post('/api/lead',{name:lead.elements.name.value,phone:lead.elements.phone.value});lead.reset();lead.hidden=true;add('assistant','Thank you. The clinic will call you back.')}catch(x){add('assistant',x.message)}};
+add('assistant','Hello! Ask me about hours, prices or appointments.');</script></body></html>
