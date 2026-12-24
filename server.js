@@ -9,15 +9,19 @@ const UNKNOWN = "I don't have that information. Leave your name and number and t
 const STOP = new Set('a an the is are do does you your i my me we our what how can to of in on for and or it this that have with'.split(' '));
 const words = s => (s.toLowerCase().match(/[a-z0-9-]+/g) || []).filter(w => !STOP.has(w));
 
-// Demo mode: pick the FAQ sharing the most words with the question.
+// Demo mode: pick the FAQ whose words best match the question. Rare words count for more than common ones.
+// Price words alone are not enough: "price of a root canal" must not return the price of something else.
+const PRICE = new Set('much price prices cost costs fee fees charge charges rate rates'.split(' '));
+const faqWords = faqs.map(f => new Set([...words(f.q), ...words(f.k)]));
 function matchFaq(text) {
-  const asked = new Set(words(text));
+  const asked = [...new Set(words(text))], topicAsked = asked.some(w => !PRICE.has(w));
   let best = null, top = 0;
-  for (const f of faqs) {
-    const have = new Set([...words(f.q), ...words(f.k)]);
-    let n = 0; for (const w of asked) if (have.has(w)) n++;
-    if (n > top) { top = n; best = f; }
-  }
+  faqWords.forEach((have, i) => {
+    const hit = asked.filter(w => have.has(w));
+    if (topicAsked && hit.every(w => PRICE.has(w))) return;
+    const score = hit.reduce((n, w) => n + 1 / faqWords.filter(s => s.has(w)).length, 0);
+    if (score > top) { top = score; best = faqs[i]; }
+  });
   return best;
 }
 
