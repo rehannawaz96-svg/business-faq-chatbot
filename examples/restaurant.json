@@ -1,0 +1,17 @@
+[
+ {
+  "q": "Do you deliver?",
+  "a": "Yes, we deliver within 7 km. Delivery is Rs 150 and usually takes 45 minutes.",
+  "k": "deliver delivery home order"
+ },
+ {
+  "q": "Can I book a table?",
+  "a": "Yes. Leave your name and number and we will call to confirm your table.",
+  "k": "book table reservation reserve booking"
+ },
+ {
+  "q": "What are your timings?",
+  "a": "We are open every day from 1 pm to 12 midnight.",
+  "k": "open opening hours timings close"
+ }
+]

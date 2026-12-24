@@ -1,0 +1,17 @@
+[
+ {
+  "q": "How much is membership?",
+  "a": "Monthly membership is Rs 4,500. There is a one-time joining fee of Rs 2,000.",
+  "k": "membership price fee cost monthly join"
+ },
+ {
+  "q": "Do you have separate ladies timings?",
+  "a": "Yes. Ladies-only hours are 10 am to 1 pm, Monday to Saturday.",
+  "k": "ladies women female timings separate"
+ },
+ {
+  "q": "Is there a free trial?",
+  "a": "Yes, your first visit is free. Please bring sports shoes and a towel.",
+  "k": "free trial visit first"
+ }
+]
