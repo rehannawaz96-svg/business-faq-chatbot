@@ -1,0 +1,9 @@
+[
+ {"q":"What are your opening hours?","a":"We are open Monday to Saturday, 10 am to 8 pm. We are closed on Sunday.","k":"open opening hours time timing timings close closed sunday today"},
+ {"q":"Where are you located?","a":"This is a demo clinic, so the address is fictional: 12 Sample Road, Demo City.","k":"where location located address directions map"},
+ {"q":"How much does a check-up cost?","a":"A check-up is Rs 1,500 and includes a basic examination. X-rays are charged separately.","k":"price cost fee fees charge charges much checkup check-up consultation"},
+ {"q":"How much is teeth cleaning?","a":"Scaling and polishing is Rs 4,000 and takes about 40 minutes.","k":"cleaning clean scaling polishing price cost"},
+ {"q":"Do you offer teeth whitening?","a":"Yes. In-clinic whitening is Rs 18,000. The dentist checks your teeth first to confirm it suits you.","k":"whitening whiten white bleaching"},
+ {"q":"Which payment methods do you accept?","a":"We accept cash, debit and credit cards, JazzCash and Easypaisa.","k":"pay payment card cash jazzcash easypaisa"},
+ {"q":"Can I cancel or reschedule?","a":"Yes. Please tell us at least 4 hours before your appointment.","k":"cancel reschedule change move appointment"}
+]
